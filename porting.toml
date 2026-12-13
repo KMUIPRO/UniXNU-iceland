@@ -262,6 +262,7 @@ procedure = ["./unixnu build kernel --out <out-dir> && build prelinked MH_FILESE
 findings = [
   "2026-12-01: Built 136 MiB full prelinked MH_FILESET kernel.macho on WSL2 Linux with zero unresolved symbols; decrypted all IPSW DMGs with 100% SHA-256 match and generated verified data.dbr (UUID 0D5A03BA-A045-4978-B6C0-F38FEBD8EC96).",
   "2026-12-04: Completed 9-patch xnu-12377 series covering UFS/PAC/PSCI, 4K 39-bit VA, early panic diagnostics, Darwin 26 lockdown sysctl, block descriptor PAC, arm64e PTMF workloop, UFS partition reads, Wi-Fi association events, and Normal-NC Wi-Fi DMA; prelinked KeyStoreProbe and SoftwareAesProbe against 26C5035r.",
+  "2026-12-13: Forward-ported iceland-arm64e-ptmf-workloop.patch to the current main arch series: upstream arm64e-workloop-active-eventsource.patch (added to the arch series 2026-12-04, after the author's tree) inserts a ptrauth discrimination block before the controlG branch, so the board patch now anchors on the controlG block itself; verified with a local simulated tree (upstream patch then board patch applies cleanly).",
 ]
 completion = ["Kernel and prelink succeed cleanly, payload contains all declared inputs, and boot image matches OPD2513 bootimg v4 format."]
 limits = ["End-to-end one-shot scripts/package.sh release automation is not yet wrapped for iceland."]
