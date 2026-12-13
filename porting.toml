@@ -104,6 +104,7 @@ procedure = ["Real-device full-6subsys-v15 unattended boot on the 16GB+512GB bas
 findings = [
   "2026-12-01: (upstream) 2 consecutive unmanned UEFI UFS 4.1 write/reset/readback rounds passed; non-destructive F2FS resize created 300.000 GiB sda16 unixnu partition (LBA 45801216..124444415).",
   "2026-12-13: (adaptation) 256GB unit has no room for a 300 GiB partition; plan-B dual boot shrinks Android userdata to 135 GiB and creates 84 GiB unixnu (LBA 39833595..61853690), matching adapted/gpt-plan-B (primary+backup GPT CRC-verified).",
+  "2026-12-13: board.toml [payload] dram_size=0x240000000 added (ADT build-time check of the 9 GiB high window) and [payload.runtime] gpu_addon=false set for the first-boot milestone (upstream NativeMetal has no A840 yet); the plan-B LBAs in board.toml were already covered by the 2026-12-13 adaptation entry.",
   "2026-12-02: Real-silicon verified on OPD2513 (full-6subsys-v15): IcelandUfs + IcelandSourceStorage mounted OS/SystemOS/App + persistent Data on sda16 and booted macOS 27.3 launchd/WindowServer cleanly.",
   "2026-12-05: Serialized UFS heartbeat flushes with iceland_ufs_io_lock, added iceland-ufs-part-read.patch for partition-backed firmware reads, and refactored build-iceland-source-storage.py to remove hardcoded workspace paths.",
 ]
