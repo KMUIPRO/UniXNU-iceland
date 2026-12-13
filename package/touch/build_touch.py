@@ -90,6 +90,22 @@ def build_touch_objects(
             target_h = dst / h.name
             if not target_h.exists():
                 shutil.copyfile(h, target_h)
+    # TargetConditionals.h/Availability*.h live in the iPhoneOS SDK; the build fakeroot
+    # does not carry them, so stage them next to the IOHIDFamily headers (CI round 5
+    # failed with 'TargetConditionals.h file not found').
+    import subprocess as _sp
+    try:
+        _sdk_path = _sp.run(['xcrun', '--sdk', 'iphoneos', '--show-sdk-path'],
+                             capture_output=True, text=True, timeout=30).stdout.strip()
+    except Exception:
+        _sdk_path = ''
+    if _sdk_path:
+        _sdk_usr = Path(_sdk_path) / 'usr/include'
+        for _hdr in ('TargetConditionals.h', 'Availability.h', 'AvailabilityInternal.h', 'AvailabilityVersions.h'):
+            _src = _sdk_usr / _hdr
+            if _src.is_file() and not (hid_inc / _hdr).exists():
+                shutil.copyfile(_src, hid_inc / _hdr)
+
     macos_sdk_env = os.environ.get('ICELAND_MACOS_SDK')
     macos_sdk = Path(macos_sdk_env) if macos_sdk_env else (Path.home() / 'droidvm-build/macos/toolchains/sdks/MacOSX26.1.sdk')
     macos_sdk_kernel_hdr = macos_sdk / 'System/Library/Frameworks/Kernel.framework/Versions/A/Headers'
