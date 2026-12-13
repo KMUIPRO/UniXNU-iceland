@@ -105,6 +105,15 @@ def build_touch_objects(
             _src = _sdk_usr / _hdr
             if _src.is_file() and not (hid_inc / _hdr).exists():
                 shutil.copyfile(_src, hid_inc / _hdr)
+        # IOGraphicsTypes.h is SDK-only (not in xnu iokit): stage it from the
+        # iPhoneOS SDK Kernel.framework headers (CI round 6 failed on it).
+        _ios_gfx = (Path(_sdk_path) / 'System/Library/Frameworks/Kernel.framework/Versions/A/Headers'
+                    / 'IOKit/graphics/IOGraphicsTypes.h')
+        if _ios_gfx.is_file():
+            _gfx_dst = hid_inc / 'IOKit/graphics'
+            _gfx_dst.mkdir(parents=True, exist_ok=True)
+            if not (_gfx_dst / 'IOGraphicsTypes.h').exists():
+                shutil.copyfile(_ios_gfx, _gfx_dst / 'IOGraphicsTypes.h')
 
     macos_sdk_env = os.environ.get('ICELAND_MACOS_SDK')
     macos_sdk = Path(macos_sdk_env) if macos_sdk_env else (Path.home() / 'droidvm-build/macos/toolchains/sdks/MacOSX26.1.sdk')
