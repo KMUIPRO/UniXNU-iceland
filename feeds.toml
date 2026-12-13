@@ -1,0 +1,10 @@
+[[source]]
+name = "sm8850"
+kind = "soc"
+# The author's private feed (UniXNU-sm8850-common @ 8ac73efcac953fcdf3d67fbc6151dacf2d8a8fc4)
+# was never published. Reconstructed locally (2026-12-13) from public sources:
+#   Sunshineix/UniXNU-sm8850-common @ 01dc053d (public SM8850 skeleton, used by the booting pma120 port)
+#   UniXNU/UniXNU-sm8550-common (official feed layout + patches/xnu-12377 convention)
+#   iceland 12GB+256GB live FDT (device-evidence/) for all hardware facts
+# See ../UniXNU-sm8850-common/README.md for the reconstruction record.
+local = "../UniXNU-sm8850-common"
