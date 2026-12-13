@@ -66,7 +66,7 @@ def build_audio_objects(
             cmd.append(val)
         i += 1
     cmd += ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter', '-Wno-sign-compare',
-            '-Wno-unused-but-set-global', *inc_flags]
+            *inc_flags]
     run(cmd, cwd=bsd_rec['directory'])
     objs.append(fw_o)
 

@@ -207,7 +207,7 @@ def main():
             i += 1
         cmd += ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter', '-Wno-unnecessary-virtual-specifier',
                 '-Wno-c99-designator', '-Wno-reorder-init-list', '-Wno-deprecated-enum-enum-conversion',
-                '-Wno-missing-designated-field-initializers', '-Wno-unused-but-set-global', '-Wno-overloaded-virtual',
+                '-Wno-missing-designated-field-initializers', '-Wno-overloaded-virtual',
                 *common_includes, *extra]
         run(cmd, cwd=rec['directory'])
 

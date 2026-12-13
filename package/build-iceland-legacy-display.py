@@ -223,7 +223,7 @@ def main():
                 cmd.append(val)
             i += 1
         cmd += ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
-                '-Wno-missing-designated-field-initializers', '-Wno-unused-but-set-global',
+                '-Wno-missing-designated-field-initializers',
                 '-I', str(tree / '.cache/xnu-work/osfmk'), *extra]
         run(cmd, cwd=c_rec['directory'])
 
@@ -247,7 +247,7 @@ def main():
             i += 1
         cmd += ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter', '-Wno-unnecessary-virtual-specifier',
                 '-Wno-c99-designator', '-Wno-reorder-init-list', '-Wno-deprecated-enum-enum-conversion',
-                '-Wno-missing-designated-field-initializers', '-Wno-unused-but-set-global',
+                '-Wno-missing-designated-field-initializers',
                 '-I', str(tree / '.cache/xnu-work/osfmk'), *extra]
         run(cmd, cwd=rec['directory'])
 
