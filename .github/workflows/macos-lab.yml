@@ -4,12 +4,6 @@ name: iceland macOS lab (26C5035r build, no local Mac needed)
 # kernel, the payload and the boot image are all produced on a GitHub Actions
 # macOS runner. The tablet is never touched here - flashing stays on the local
 # Linux machine (adb/fastboot).
-#
-# Before the first run the repository owner sets:
-#   secrets.UNIXNU_UNIQUE_CHIP_ID   - stable random u64 hex (platform identity seed)
-#   secrets.UNIXNU_LAB_PASSWORD     - password of the seed's 'unixnu' admin account
-#   secrets.FIRMWARE_DEPLOY_KEY     - SSH deploy key of the private firmware repo
-#   the uefi_* / firmware_* repository inputs below
 
 on:
   workflow_dispatch:
@@ -61,19 +55,28 @@ jobs:
           ref: ${{ inputs.core_ref }}
           path: UniXNU
           submodules: recursive
-      - name: Check out iceland UEFI tree
+      - name: Check out shared Qualcomm sources (UniXNU-sheng)
         uses: actions/checkout@v4
         with:
-          # TODO(owner): public repo = adapted/uefi-iceland-scaffold (icelandPkg etc.)
-          # WITHOUT Binaries/ - vendor DXE binaries stay in the private firmware repo.
+          repository: UniXNU/UniXNU-sheng
+          ref: main
+          path: UniXNU-sheng
+      - name: Check out SM8850 SoC feed
+        uses: actions/checkout@v4
+        with:
+          repository: KMUIPRO/UniXNU-sm8850-common
+          ref: main
+          path: UniXNU-sm8850-common
+      - name: Check out iceland UEFI tree (public, source only)
+        uses: actions/checkout@v4
+        with:
           repository: KMUIPRO/uefi-iceland
           ref: ${{ inputs.uefi_ref }}
           path: uefi-iceland
-      - name: Check out firmware bundle (private)
+          submodules: recursive
+      - name: Check out firmware bundle + vendor DXE (private)
         uses: actions/checkout@v4
         with:
-          # TODO(owner): private repo holding firmware-bundle (.cache/firmware: gpu-fw/,
-          # touch-fw/) and Binaries/iceland (extracted from the device uefi_a - closed).
           repository: KMUIPRO/iceland-firmware
           ref: ${{ inputs.firmware_ref }}
           path: firmware
@@ -84,13 +87,24 @@ jobs:
       - name: Stage firmware and vendor DXE into the build tree
         run: |
           mkdir -p device/.cache/firmware
-          cp -r firmware/.cache/firmware/. device/.cache/firmware/ 2>/dev/null || true
-          mkdir -p device/.cache/firmware/gpu-fw device/.cache/firmware/touch-fw
-          echo "ICELAND_GPU_FW_DIR=$(pwd)/device/.cache/firmware/gpu-fw" >> "$GITHUB_ENV"
-          echo "ICELAND_TOUCH_FW=$(pwd)/device/.cache/firmware/touch-fw/FW_NT36536_HUAXING.img" >> "$GITHUB_ENV"
+          cp -r firmware/.cache/firmware/. device/.cache/firmware/
           mkdir -p uefi-iceland/Binaries
-          cp -r firmware/Binaries/iceland uefi-iceland/Binaries/ 2>/dev/null || true
+          cp -r firmware/Binaries/iceland uefi-iceland/Binaries/
           test -d uefi-iceland/Binaries/iceland/QcomPkg/Drivers/UFSDxe || { echo "vendor DXE missing in the firmware repo"; exit 1; }
+      - name: Lay out the iceland workspace (checkouts + inputs)
+        run: |
+          WSROOT="$(dirname "$GITHUB_WORKSPACE")"
+          mkdir -p "$WSROOT/checkouts" "$WSROOT/inputs"
+          ln -sfn "$GITHUB_WORKSPACE/device" "$WSROOT/checkouts/UniXNU-iceland"
+          ln -sfn "$GITHUB_WORKSPACE/UniXNU" "$WSROOT/checkouts/UniXNU"
+          ln -sfn "$GITHUB_WORKSPACE/UniXNU-sheng" "$WSROOT/checkouts/UniXNU-sheng"
+          ln -sfn "$GITHUB_WORKSPACE/UniXNU-sm8850-common" "$WSROOT/checkouts/UniXNU-sm8850-common"
+          mkdir -p "$WSROOT/inputs/gpu-fw" "$WSROOT/inputs/touch-fw" "$GITHUB_WORKSPACE/inputs/gpu-fw" "$GITHUB_WORKSPACE/inputs/touch-fw"
+          cp device/.cache/firmware/gpu-fw/* "$WSROOT/inputs/gpu-fw/"
+          cp device/.cache/firmware/touch-fw/* "$WSROOT/inputs/touch-fw/"
+          cp device/.cache/firmware/gpu-fw/* "$GITHUB_WORKSPACE/inputs/gpu-fw/"
+          cp device/.cache/firmware/touch-fw/* "$GITHUB_WORKSPACE/inputs/touch-fw/"
+          echo "ICELAND_GPU_FW_DIR=$GITHUB_WORKSPACE/inputs/gpu-fw" >> "$GITHUB_ENV"
       - name: Install build tools
         run: |
           brew install dtc llvm lld llvm@22 lld@22 cmake mtools ninja bison pkgconf rustup unifdef openssl@3 zstd blacktop/tap/ipsw

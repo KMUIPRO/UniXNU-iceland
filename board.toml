@@ -162,6 +162,9 @@ target = "macos27"
 build = "26C5035r"
 data_seed_tool = "scripts/make-macos-data-seed.py"
 data_gib = 64   # plan B: 64 GiB Data (16GB+512GB baseline used 128 GiB; plan A could keep 128)
+gpu_addon = false   # first-boot milestone: skip the NativeMetal userland bundle (A840 support not in
+                    # upstream NativeMetal yet); NativeLegacyDisplay software rendering still reaches the
+                    # desktop. Re-enable once the A840 Metal branch is available.
 skip_setup = true
 boot_shims = true
 trust_components = ["StaticTrustCache", "Cryptex1,SystemTrustCache", "Cryptex1,AppTrustCache"]
