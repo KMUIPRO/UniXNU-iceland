@@ -61,6 +61,7 @@ jobs:
           repository: UniXNU/UniXNU-sheng
           ref: main
           path: UniXNU-sheng
+          submodules: recursive
       - name: Check out SM8850 SoC feed
         uses: actions/checkout@v4
         with:
