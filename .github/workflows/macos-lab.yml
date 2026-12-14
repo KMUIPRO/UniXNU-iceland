@@ -106,6 +106,20 @@ jobs:
           cp device/.cache/firmware/gpu-fw/* "$GITHUB_WORKSPACE/inputs/gpu-fw/"
           cp device/.cache/firmware/touch-fw/* "$GITHUB_WORKSPACE/inputs/touch-fw/"
           echo "ICELAND_GPU_FW_DIR=$GITHUB_WORKSPACE/inputs/gpu-fw" >> "$GITHUB_ENV"
+      - name: Diagnose SDK header locations (HIDDriverKit)
+        run: |
+          echo "== Xcode SDK dirs =="
+          ls -d /Applications/Xcode*.app/Contents/Developer/Platforms/*.platform/Developer/SDKs/*.sdk 2>/dev/null
+          echo "== /Library/Developer =="
+          ls /Library/Developer 2>/dev/null
+          echo "== find HIDDriverKit =="
+          find /Applications /Library/Developer -maxdepth 9 -iname "*HIDDriverKit*" 2>/dev/null | head -10
+          echo "== find DriverKit.framework =="
+          find /Applications -maxdepth 9 -iname "DriverKit.framework" 2>/dev/null | head -5
+          echo "== IOHIDDevice.h copies =="
+          find /Applications /Library/Developer -maxdepth 10 -name "IOHIDDevice.h" 2>/dev/null | head -20
+          echo "== xcrun sdk paths =="
+          xcrun --sdk iphoneos --show-sdk-path; xcrun --sdk macosx --show-sdk-path
       - name: Install build tools
         run: |
           brew install dtc llvm lld llvm@22 lld@22 cmake mtools ninja bison pkgconf rustup unifdef openssl@3 zstd blacktop/tap/ipsw
