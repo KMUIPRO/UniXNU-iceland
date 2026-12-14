@@ -220,6 +220,7 @@ findings = [
   "2026-12-02: Real-silicon verified on OPD2513 (full-6subsys-v15): ADSP SMEM/CMDDB/GLINK ready (smem_part=0, items=0x10c, rsc_drv=0x00040300, GLINK tx=0x19d060(16384)); ShengAudio IOKit service published (postRc=0, 48kHz stereo HAL ready); all 6 real NXP TFA9866 speaker amps ACKed and identified (mask=0x3f, revs=9866x6); coreaudiod running cleanly.",
   "2026-12-05: Added BSD VFS ADSP firmware loader (IcelandAdspFirmware.c), full 6-speaker PRIMARY_TDM_RX_0 (12.288 MHz 8x32b) AudioReach routing, TFA9866 factory init + 4-step DAPM sequence, and 2-stage speaker protection/EQ filter (95 Hz Butterworth HPF + 150 Hz bass warmth EQ).",
   "2026-12-13: build_audio.py dropped -Wno-unused-but-set-global (Xcode 26 clang removed the option).",
+  "2026-12-13: touch/build_touch.py stages TargetConditionals.h/Availability*.h and IOKit/graphics/IOGraphicsTypes.h from the Xcode SDKs (iphoneos/macosx via xcrun, plus a glob over /Applications/Xcode*.app) before compiling ShengHidInput NativeHidInput.cpp: the CI build fakeroot does not carry these SDK-only headers.",
 ]
 completion = ["6-speaker CoreAudio HAL playback and capture routes function cleanly without distortion or ADSP timeouts."]
 limits = ["Microphone capture path and multi-channel spatial calibration remain future improvements."]

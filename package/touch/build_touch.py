@@ -90,30 +90,33 @@ def build_touch_objects(
             target_h = dst / h.name
             if not target_h.exists():
                 shutil.copyfile(h, target_h)
-    # TargetConditionals.h/Availability*.h live in the iPhoneOS SDK; the build fakeroot
-    # does not carry them, so stage them next to the IOHIDFamily headers (CI round 5
-    # failed with 'TargetConditionals.h file not found').
+    # TargetConditionals.h/Availability*.h and IOKit/graphics/IOGraphicsTypes.h are
+    # SDK-only (not in xnu's iokit tree and not in the build fakeroot). Stage them
+    # next to the IOHIDFamily headers (CI rounds 5-6 failed on exactly these).
     import subprocess as _sp
-    try:
-        _sdk_path = _sp.run(['xcrun', '--sdk', 'iphoneos', '--show-sdk-path'],
-                             capture_output=True, text=True, timeout=30).stdout.strip()
-    except Exception:
-        _sdk_path = ''
-    if _sdk_path:
-        _sdk_usr = Path(_sdk_path) / 'usr/include'
+    _sdk_paths = []
+    for _sdk_name in ('iphoneos', 'macosx'):
+        try:
+            _p = _sp.run(['xcrun', '--sdk', _sdk_name, '--show-sdk-path'],
+                         capture_output=True, text=True, timeout=30).stdout.strip()
+        except Exception:
+            _p = ''
+        if _p:
+            _sdk_paths.append(Path(_p))
+    for _sdk_dir in sorted(Path('/Applications').glob('Xcode*.app/Contents/Developer/Platforms/*.platform/Developer/SDKs/*.sdk')):
+        _sdk_paths.append(_sdk_dir)
+    for _sdk in _sdk_paths:
+        _sdk_usr = _sdk / 'usr/include'
         for _hdr in ('TargetConditionals.h', 'Availability.h', 'AvailabilityInternal.h', 'AvailabilityVersions.h'):
             _src = _sdk_usr / _hdr
             if _src.is_file() and not (hid_inc / _hdr).exists():
                 shutil.copyfile(_src, hid_inc / _hdr)
-        # IOGraphicsTypes.h is SDK-only (not in xnu iokit): stage it from the
-        # iPhoneOS SDK Kernel.framework headers (CI round 6 failed on it).
-        _ios_gfx = (Path(_sdk_path) / 'System/Library/Frameworks/Kernel.framework/Versions/A/Headers'
-                    / 'IOKit/graphics/IOGraphicsTypes.h')
-        if _ios_gfx.is_file():
+        _gfx = (_sdk / 'System/Library/Frameworks/Kernel.framework/Versions/A/Headers'
+                / 'IOKit/graphics/IOGraphicsTypes.h')
+        if _gfx.is_file() and not (hid_inc / 'IOKit/graphics/IOGraphicsTypes.h').exists():
             _gfx_dst = hid_inc / 'IOKit/graphics'
             _gfx_dst.mkdir(parents=True, exist_ok=True)
-            if not (_gfx_dst / 'IOGraphicsTypes.h').exists():
-                shutil.copyfile(_ios_gfx, _gfx_dst / 'IOGraphicsTypes.h')
+            shutil.copyfile(_gfx, _gfx_dst / 'IOGraphicsTypes.h')
 
     macos_sdk_env = os.environ.get('ICELAND_MACOS_SDK')
     macos_sdk = Path(macos_sdk_env) if macos_sdk_env else (Path.home() / 'droidvm-build/macos/toolchains/sdks/MacOSX26.1.sdk')
