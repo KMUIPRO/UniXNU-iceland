@@ -117,6 +117,17 @@ def build_touch_objects(
             _gfx_dst = hid_inc / 'IOKit/graphics'
             _gfx_dst.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(_gfx, _gfx_dst / 'IOGraphicsTypes.h')
+        # DriverKit family headers: the xnu IOHIDFamily headers take the DRIVERKIT_PRIVATE
+        # branch and include <HIDDriverKit/IOHIDDevice.h> (CI round 8).
+        for _src_dir, _dst_sub in ((_sdk_usr / 'HIDDriverKit', 'HIDDriverKit'),
+                                   (_sdk_usr / 'DriverKit', 'DriverKit'),
+                                   (_sdk / 'System/Library/Frameworks/HIDDriverKit.framework/Headers', 'HIDDriverKit')):
+            if _src_dir.is_dir():
+                _dst = hid_inc / _dst_sub
+                _dst.mkdir(parents=True, exist_ok=True)
+                for _h in _src_dir.glob('*.h'):
+                    if not (_dst / _h.name).exists():
+                        shutil.copyfile(_h, _dst / _h.name)
 
     macos_sdk_env = os.environ.get('ICELAND_MACOS_SDK')
     macos_sdk = Path(macos_sdk_env) if macos_sdk_env else (Path.home() / 'droidvm-build/macos/toolchains/sdks/MacOSX26.1.sdk')
