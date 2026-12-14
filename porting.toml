@@ -153,6 +153,7 @@ procedure = ["Real-device full-6subsys-v14 & full-6subsys-v15 unattended boots o
 findings = [
   "2026-12-02: Real-silicon verified on OPD2513 (full-6subsys-v15): NT36536 identified (id=15 0e 00 23 65 03 cascade=1), firmware downloaded on att=1 polls=1 with 100% HW CRC match (crcf=0x00, ilm=68d95ad2/68d95ad2, dlm=d654612f/d654612f, rst=a0, evbuf=0x130900, ver=0x15, max=33920x24000, txrx=60x40), READY scanning, AppleUserHIDEventDriver bound to NativeHidInput & NativeHidTouch (start(IOHIDInterface) ok); DWC3 USB-C verified (gdsc=(1,1), clks=(1,1,1), GSNPSID=0x33313130, AppleUSBXDCI/XHCI loaded, READY stage=12, device role active cable(true)=0x8, live SOF ticking).",
   "2026-12-06: Added NT36536 HID event reporting refinements (IcelandHidProbe.cpp / IcelandTouchProbe.cpp) and DWC3 USB-C host/device role fixes (IcelandDwc3.cpp / IcelandUsbProbe.cpp), and made build_touch.py macOS SDK path env-overridable via ICELAND_MACOS_SDK.",
+  "2026-12-13: build_touch.py stages TargetConditionals.h/Availability*.h and IOKit/graphics/IOGraphicsTypes.h from the Xcode SDKs (iphoneos/macosx via xcrun, plus a glob over /Applications/Xcode*.app) before compiling ShengHidInput NativeHidInput.cpp: the CI build fakeroot does not carry these SDK-only headers.",
 ]
 completion = ["Touches map to the 3392x2400 display, hardware buttons work, and USB-C XDCI/XHCI operates macOS desktop peripherals."]
 limits = ["USB-C dual-role hot-swap edge cases and high-res multi-touch gestures continue to be refined during desktop testing."]
