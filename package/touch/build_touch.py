@@ -117,18 +117,40 @@ def build_touch_objects(
             _gfx_dst = hid_inc / 'IOKit/graphics'
             _gfx_dst.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(_gfx, _gfx_dst / 'IOGraphicsTypes.h')
-        # DriverKit family headers: the xnu IOHIDFamily headers take the DRIVERKIT_PRIVATE
-        # branch and include <HIDDriverKit/IOHIDDevice.h> (CI round 8).
-        for _src_dir, _dst_sub in ((_sdk_usr / 'HIDDriverKit', 'HIDDriverKit'),
-                                   (_sdk_usr / 'DriverKit', 'DriverKit'),
-                                   (_sdk / 'System/Library/Frameworks/HIDDriverKit.framework/Headers', 'HIDDriverKit')):
-            if _src_dir.is_dir():
-                _dst = hid_inc / _dst_sub
+        # DriverKit family headers: the xnu IOHIDFamily headers include
+        # <HIDDriverKit/IOHIDDevice.h> unconditionally (CI round 8). Search the known
+        # SDK layouts, including the DriverKit SDK's System/DriverKit/ tree.
+        _dk_candidates = (
+            _sdk_usr / 'HIDDriverKit',
+            _sdk / 'System/Library/Frameworks/HIDDriverKit.framework/Headers',
+            _sdk / 'System/Library/Frameworks/HIDDriverKit.framework/Versions/A/Headers',
+            _sdk / 'System/DriverKit/System/Library/Frameworks/HIDDriverKit.framework/Headers',
+            _sdk / 'System/DriverKit/System/Library/Frameworks/HIDDriverKit.framework/Versions/A/Headers',
+        )
+        for _src_dir in _dk_candidates:
+            if _src_dir.is_dir() and not (hid_inc / 'HIDDriverKit').is_dir():
+                _dst = hid_inc / 'HIDDriverKit'
                 _dst.mkdir(parents=True, exist_ok=True)
                 for _h in _src_dir.glob('*.h'):
-                    if not (_dst / _h.name).exists():
-                        shutil.copyfile(_h, _dst / _h.name)
+                    shutil.copyfile(_h, _dst / _h.name)
+        _drv_candidates = (
+            _sdk_usr / 'DriverKit',
+            _sdk / 'System/Library/Frameworks/DriverKit.framework/Headers',
+            _sdk / 'System/Library/Frameworks/DriverKit.framework/Versions/A/Headers',
+            _sdk / 'System/DriverKit/System/Library/Frameworks/DriverKit.framework/Headers',
+            _sdk / 'System/DriverKit/System/Library/Frameworks/DriverKit.framework/Versions/A/Headers',
+        )
+        for _src_dir in _drv_candidates:
+            if _src_dir.is_dir() and not (hid_inc / 'DriverKit').is_dir():
+                _dst = hid_inc / 'DriverKit'
+                _dst.mkdir(parents=True, exist_ok=True)
+                for _h in _src_dir.glob('*.h'):
+                    shutil.copyfile(_h, _dst / _h.name)
 
+    print(f'touch: staged sdk headers: TargetConditionals={(hid_inc / "TargetConditionals.h").is_file()} '
+          f'IOGraphicsTypes={(hid_inc / "IOKit/graphics/IOGraphicsTypes.h").is_file()} '
+          f'HIDDriverKit={(hid_inc / "HIDDriverKit").is_dir()} DriverKit={(hid_inc / "DriverKit").is_dir()} '
+          f'sdks={[str(x) for x in _sdk_paths][:4]}')
     macos_sdk_env = os.environ.get('ICELAND_MACOS_SDK')
     macos_sdk = Path(macos_sdk_env) if macos_sdk_env else (Path.home() / 'droidvm-build/macos/toolchains/sdks/MacOSX26.1.sdk')
     macos_sdk_kernel_hdr = macos_sdk / 'System/Library/Frameworks/Kernel.framework/Versions/A/Headers'
