@@ -23,7 +23,8 @@ def build_wifi_objects(*, pkg: Path, out: Path, compile_c, compile_cpp):
     ath_objs = sorted(ath_objs_dir.glob('*.o'))
     assert ath_objs, f'Missing compiled Ath12kWifi objects in {ath_objs_dir}'
 
-    inc_flags = ('-DXNU_TARGET_OS_OSX=1', '-I', str(wifi_dir), '-I', str(sheng_pkg), '-I', str(ath_inc))
+    inc_flags = ('-DXNU_TARGET_OS_OSX=1', '-Wno-missing-field-initializers',
+                 '-I', str(wifi_dir), '-I', str(sheng_pkg), '-I', str(ath_inc))
     runtime_o = wifi_out / 'IcelandWifiRuntime.o'
     net_o = wifi_out / 'IcelandWifiNet.o'
     compile_cpp(wifi_dir / 'IcelandWifiRuntime.cpp', runtime_o, inc_flags)
