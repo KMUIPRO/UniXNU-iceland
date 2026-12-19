@@ -107,6 +107,19 @@ jobs:
           cp device/.cache/firmware/gpu-fw/* "$GITHUB_WORKSPACE/inputs/gpu-fw/"
           cp device/.cache/firmware/touch-fw/* "$GITHUB_WORKSPACE/inputs/touch-fw/"
           echo "ICELAND_GPU_FW_DIR=$GITHUB_WORKSPACE/inputs/gpu-fw" >> "$GITHUB_ENV"
+      - name: Complete the UEFI tree (upstream pma120 files + Mu-Silicium submodules)
+        run: |
+          curl -sL --retry 5 --max-time 300 "https://codeload.github.com/Sunshineix/pma120-uefi-build/tar.gz/refs/heads/main" -o /tmp/pma120-uefi.tgz
+          mkdir -p /tmp/pma120-uefi && tar -xzf /tmp/pma120-uefi.tgz -C /tmp/pma120-uefi
+          UP=$(ls -d /tmp/pma120-uefi/*/)
+          cp -r "$UP". uefi-iceland/
+          git clone --depth 1 --branch release/202608 https://github.com/microsoft/mu_plus.git uefi-iceland/Common/Mu
+          git clone --depth 1 --branch release/202608 https://github.com/microsoft/mu_oem_sample.git uefi-iceland/Common/Mu_OEM_Sample
+          git clone --depth 1 https://github.com/Project-Silicium/Silicium-ACPI.git uefi-iceland/Silicium-ACPI
+          mkdir -p uefi-iceland/Silicon/Silicium/OpensslPkg/Library/OpensslLib
+          git clone https://github.com/openssl/openssl.git uefi-iceland/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl
+          git -C uefi-iceland/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl checkout -q 67b5686b4419b4cb8caa502711c41815f5279751
+          find uefi-iceland -maxdepth 2 -type d | sort | head -20
       - name: Diagnose SDK header locations (HIDDriverKit)
         run: |
           echo "== xcrun sdk paths =="
