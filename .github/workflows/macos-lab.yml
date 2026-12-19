@@ -11,7 +11,7 @@ on:
       core_ref:
         description: UniXNU core branch or commit
         type: string
-        default: main
+        default: 46e733132a52b16fb92f12802cfbe244814e6f2b
       uefi_ref:
         description: iceland UEFI tree (branch or commit)
         type: string
