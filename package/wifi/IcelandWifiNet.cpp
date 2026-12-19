@@ -681,10 +681,12 @@ int apple80211(bool set, apple80211req &rq) {
         // Names the networks (WifiScan.h): what airportd sends for a saved network it counts as hidden. The names stay in out.raw,
         // behind the channels read.
         const uint32_t copied = SHENG_WIFI_SCAN_MULTIPLE_CHANNELS + SHENG_WIFI_SCAN_CHANNELS_READ * SHENG_WIFI_SCAN_CHANNEL_ENTRY;
-        static_assert(0x600 >= SHENG_WIFI_SCAN_MULTIPLE_CHANNELS + SHENG_WIFI_SCAN_CHANNELS_READ * SHENG_WIFI_SCAN_CHANNEL_ENTRY &&
-                      0x600 + sizeof(sheng_wifi_scan_multiple) <= sizeof(Out), "parsed names fit behind the request");
+        // The names sit behind the request copy; the offset follows the sheng scan layout
+        // (WifiScan.h), which grew past the former fixed 0x600 with 128 channels read.
+        constexpr uint32_t kNamesOffset = (SHENG_WIFI_SCAN_MULTIPLE_CHANNELS + SHENG_WIFI_SCAN_CHANNELS_READ * SHENG_WIFI_SCAN_CHANNEL_ENTRY + 63u) & ~63u;
+        static_assert(kNamesOffset + sizeof(sheng_wifi_scan_multiple) <= sizeof(Out), "parsed names fit behind the request");
         if (copy_in(rq, out.raw, copied)) return EFAULT;
-        sheng_wifi_scan_multiple *names = reinterpret_cast<sheng_wifi_scan_multiple *>(out.raw + 0x600);
+        sheng_wifi_scan_multiple *names = reinterpret_cast<sheng_wifi_scan_multiple *>(out.raw + kNamesOffset);
         const uint32_t held = rq.req_len < copied ? rq.req_len : copied;
         const int bad = sheng_wifi_scan_multiple_parse(out.raw, held, names);
         if (!bad) frequencies = sheng_wifi_scan_frequencies(out.raw, held, SHENG_WIFI_SCAN_MULTIPLE_CHANNEL_COUNT, SHENG_WIFI_SCAN_MULTIPLE_CHANNELS, mhz);
