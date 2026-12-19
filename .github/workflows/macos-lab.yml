@@ -120,6 +120,19 @@ jobs:
           git clone https://github.com/openssl/openssl.git uefi-iceland/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl
           git -C uefi-iceland/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl checkout -q 67b5686b4419b4cb8caa502711c41815f5279751
           find uefi-iceland -maxdepth 2 -type d | sort | head -20
+          # icelandPkg files carry a UTF-8 BOM (and CRLF); EDK2 BaseTools rejects the BOM
+          # ("Unrecognized content" + KeyError BASE_NAME; CI round 24).
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path('uefi-iceland/Platforms/OnePlus/icelandPkg').rglob('*'):
+              if p.is_file():
+                  data = p.read_bytes()
+                  new = data[3:] if data[:3] == bytes([0xEF, 0xBB, 0xBF]) else data
+                  new = new.replace(bytes([13, 10]), bytes([10]))
+                  if new != data:
+                      p.write_bytes(new)
+                      print('normalized:', p)
+          PY
       - name: Diagnose SDK header locations (HIDDriverKit)
         run: |
           echo "== xcrun sdk paths =="
