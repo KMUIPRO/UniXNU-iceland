@@ -210,6 +210,13 @@ const OSMetaClass *native_source_storage_parent(void)
     return g_storage_parent;
 }
 
+/* The UniXNU Adreno740 kit (NativeAdrenoPublish runCore) calls the sheng AMP scheduler's
+ * GPU-client note hook. iceland has no AMP scheduler patch, so provide the no-op it links
+ * against (a scheduling hint only; the thread keeps its normal priority). */
+void sheng_sched_note_gpu_client_thread(void)
+{
+}
+
 /* --- Verified Root / SystemOS / App authorization hooks expected by XNU patches --- */
 int native_verified_block_root_authorized(dev_t device)
 {

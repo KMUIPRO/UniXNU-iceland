@@ -1,8 +1,997 @@
 {
- "kernelcache_sha256": "d1003b5143ffd88439b4d45b6017f587171cfe6855660bed05370a2ea5db9fe9",
+ "abi": "macos",
+ "base_slots": 272,
+ "bindings": {
+  "__ZN25IOMobileFramebufferLegacy10gMetaClassE": "0xfffffe000cc2cdf0",
+  "__ZN25IOMobileFramebufferLegacyC2EPK11OSMetaClass": "0xfffffe000ac244b4",
+  "__ZN25IOMobileFramebufferLegacyD2Ev": "0xfffffe000ac244ec",
+  "__ZTV25IOMobileFramebufferLegacy": "0xfffffe00086232b8",
+  "_native_legacy_hotplug_notify": "0xfffffe000ac2e954",
+  "_native_legacy_ioav_color": "0xfffffe000a7e80c0",
+  "_native_legacy_ioav_timing": "0xfffffe000a7e8d68",
+  "_native_legacy_ioav_timing_colors": "0xfffffe000a7ea2ac",
+  "_native_legacy_relbufinfo_notify_dispatch": "0xfffffe000ac2e780",
+  "_native_legacy_set_refresh_properties": "0xfffffe000ac329d0",
+  "_native_legacy_surface_allocate": "0xfffffe000aede790",
+  "_native_legacy_surface_create": "0xfffffe000aef4218",
+  "_native_legacy_surface_descriptor": "0xfffffe000aee2648",
+  "_native_legacy_surface_format": "0xfffffe000aee2744",
+  "_native_legacy_surface_height": "0xfffffe000aee2768",
+  "_native_legacy_surface_planes": "0xfffffe000aee27b0",
+  "_native_legacy_surface_stride": "0xfffffe000aee2780",
+  "_native_legacy_surface_width": "0xfffffe000aee275c",
+  "_native_legacy_swap_info_dispatch": "0xfffffe000ac2e8a0",
+  "_native_legacy_vsync_notify": "0xfffffe000ac2e678"
+ },
+ "build": "26C5035r",
+ "caller_diversity": {},
+ "checks": [
+  [
+   "0xfffffe000aee2648",
+   "5f2403d5001840f9c0035fd6"
+  ],
+  [
+   "0xfffffe000aee275c",
+   "5f2403d5002c40f9c0035fd6"
+  ],
+  [
+   "0xfffffe000aee2768",
+   "5f2403d5003040f9c0035fd6"
+  ],
+  [
+   "0xfffffe000aee2780",
+   "5f2403d5003440f9c0035fd6"
+  ],
+  [
+   "0xfffffe000aee2744",
+   "5f2403d5008040b9c0035fd6"
+  ],
+  [
+   "0xfffffe000aee27b0",
+   "5f2403d5009840b9c0035fd6"
+  ]
+ ],
  "collection_slide": "0x1f000000000",
- "vtable": "0xfffffe00086232c8",
+ "display": {
+  "current": 8192,
+  "default_surface": 8472,
+  "head": 8200,
+  "height": 8628,
+  "surface_root": 8448,
+  "swap_info_held": 9114,
+  "swap_info_time": 264,
+  "tail": 8208,
+  "vsync_clients": 8312,
+  "width": 8624
+ },
+ "family_text": [
+  "0xfffffe000ac11ee0",
+  "0xfffffe000ac35c58"
+ ],
  "instance_size": "0x23a0",
+ "kernelcache_sha256": "d1003b5143ffd88439b4d45b6017f587171cfe6855660bed05370a2ea5db9fe9",
+ "leaves": [],
+ "methods": {
+  "applyStateRequest": 479,
+  "cancelSwapsAfterTimeout": 470,
+  "collectCompletionReports": 462,
+  "completeCurrentSwap": 416,
+  "create_default_fb_surface": 420,
+  "doSwapInfoNotify": 429,
+  "executeFactoryConfigurations": 362,
+  "factoryPortal": 361,
+  "finfoSupportIOSharedQueue": 461,
+  "getColorRemapMode": 313,
+  "getDisplayDimensions": 365,
+  "getDotPitch": 294,
+  "getRefreshAttributes": 423,
+  "isMainDisplay": 290,
+  "kickSwapQueue": 411,
+  "notifyCrcReady": 463,
+  "setColorRemapMode": 312,
+  "setDigitalOutMode": 291,
+  "setDisplayDevice": 289,
+  "setFrameInfoNotificationState": 428,
+  "setGammaTable": 307,
+  "setNotifyTagMaskGated": 318,
+  "startHardware": 409,
+  "supportedFrameInfo": 320,
+  "swapSetColorMatrix": 343,
+  "validateSwap": 417
+ },
+ "names": {
+  "applyStateRequest": [
+   "opaque479_100604",
+   "EP26OriginalLegacyStateRequestb"
+  ],
+  "cancelSwapsAfterTimeout": [
+   "opaque470_169538",
+   "Ev"
+  ],
+  "collectCompletionReports": [
+   "opaque462_147564",
+   "EjPvPjj"
+  ],
+  "completeCurrentSwap": [
+   "opaque416_140922",
+   "Ev"
+  ],
+  "create_default_fb_surface": [
+   "opaque420_117901",
+   "Ev"
+  ],
+  "doSwapInfoNotify": [
+   "opaque429_163307",
+   "EPvPKv"
+  ],
+  "executeFactoryConfigurations": [
+   "opaque362_130340",
+   "Ev"
+  ],
+  "factoryPortal": [
+   "opaque361_258599",
+   "EPvP4task"
+  ],
+  "finfoSupportIOSharedQueue": [
+   "opaque461_202156",
+   "Ev"
+  ],
+  "getColorRemapMode": [
+   "opaque313_224351",
+   "EPj"
+  ],
+  "getDisplayDimensions": [
+   "opaque365_154801",
+   "EPjS0_"
+  ],
+  "getDotPitch": [
+   "opaque294_151060",
+   "EPj"
+  ],
+  "getRefreshAttributes": [
+   "opaque423_109663",
+   "EPyb"
+  ],
+  "isMainDisplay": [
+   "opaque290_131932",
+   "Ev"
+  ],
+  "kickSwapQueue": [
+   "opaque411_228909",
+   "Ev"
+  ],
+  "notifyCrcReady": [
+   "opaque463_146130",
+   "Ej"
+  ],
+  "opaque272": [
+   "opaque272_308552",
+   "Ev"
+  ],
+  "opaque273": [
+   "opaque273_118723",
+   "Ev"
+  ],
+  "opaque274": [
+   "opaque274_229744",
+   "Ev"
+  ],
+  "opaque275": [
+   "opaque275_138256",
+   "Ev"
+  ],
+  "opaque276": [
+   "opaque276_117298",
+   "Ev"
+  ],
+  "opaque277": [
+   "opaque277_105425",
+   "Ev"
+  ],
+  "opaque278": [
+   "opaque278_169329",
+   "Ev"
+  ],
+  "opaque279": [
+   "opaque279_370757",
+   "Ev"
+  ],
+  "opaque280": [
+   "opaque280_160526",
+   "Ev"
+  ],
+  "opaque281": [
+   "opaque281_189376",
+   "Ev"
+  ],
+  "opaque282": [
+   "opaque282_101494",
+   "Ev"
+  ],
+  "opaque283": [
+   "opaque283_113506",
+   "Ev"
+  ],
+  "opaque284": [
+   "opaque284_200011",
+   "Ev"
+  ],
+  "opaque285": [
+   "opaque285_116826",
+   "Ev"
+  ],
+  "opaque286": [
+   "opaque286_106263",
+   "Ev"
+  ],
+  "opaque287": [
+   "opaque287_206276",
+   "Ev"
+  ],
+  "opaque288": [
+   "opaque288_111179",
+   "Ev"
+  ],
+  "opaque292": [
+   "opaque292_137237",
+   "Ev"
+  ],
+  "opaque293": [
+   "opaque293_150448",
+   "Ev"
+  ],
+  "opaque295": [
+   "opaque295_106968",
+   "Ev"
+  ],
+  "opaque296": [
+   "opaque296_166493",
+   "Ev"
+  ],
+  "opaque297": [
+   "opaque297_155788",
+   "Ev"
+  ],
+  "opaque298": [
+   "opaque298_115227",
+   "Ev"
+  ],
+  "opaque299": [
+   "opaque299_154195",
+   "Ev"
+  ],
+  "opaque300": [
+   "opaque300_168695",
+   "Ev"
+  ],
+  "opaque301": [
+   "opaque301_140141",
+   "Ev"
+  ],
+  "opaque302": [
+   "opaque302_209388",
+   "Ev"
+  ],
+  "opaque303": [
+   "opaque303_105949",
+   "Ev"
+  ],
+  "opaque304": [
+   "opaque304_232483",
+   "Ev"
+  ],
+  "opaque305": [
+   "opaque305_100043",
+   "Ev"
+  ],
+  "opaque306": [
+   "opaque306_116180",
+   "Ev"
+  ],
+  "opaque308": [
+   "opaque308_170013",
+   "Ev"
+  ],
+  "opaque309": [
+   "opaque309_261311",
+   "Ev"
+  ],
+  "opaque310": [
+   "opaque310_109357",
+   "Ev"
+  ],
+  "opaque311": [
+   "opaque311_148438",
+   "Ev"
+  ],
+  "opaque314": [
+   "opaque314_140952",
+   "Ev"
+  ],
+  "opaque315": [
+   "opaque315_238463",
+   "Ev"
+  ],
+  "opaque316": [
+   "opaque316_143060",
+   "Ev"
+  ],
+  "opaque317": [
+   "opaque317_229446",
+   "Ev"
+  ],
+  "opaque319": [
+   "opaque319_193675",
+   "Ev"
+  ],
+  "opaque321": [
+   "opaque321_143981",
+   "Ev"
+  ],
+  "opaque322": [
+   "opaque322_108068",
+   "Ev"
+  ],
+  "opaque323": [
+   "opaque323_107839",
+   "Ev"
+  ],
+  "opaque324": [
+   "opaque324_106527",
+   "Ev"
+  ],
+  "opaque325": [
+   "opaque325_155223",
+   "Ev"
+  ],
+  "opaque326": [
+   "opaque326_154425",
+   "Ev"
+  ],
+  "opaque327": [
+   "opaque327_109755",
+   "Ev"
+  ],
+  "opaque328": [
+   "opaque328_186193",
+   "Ev"
+  ],
+  "opaque329": [
+   "opaque329_114307",
+   "Ev"
+  ],
+  "opaque330": [
+   "opaque330_111598",
+   "Ev"
+  ],
+  "opaque331": [
+   "opaque331_180162",
+   "Ev"
+  ],
+  "opaque332": [
+   "opaque332_156573",
+   "Ev"
+  ],
+  "opaque333": [
+   "opaque333_112619",
+   "Ev"
+  ],
+  "opaque334": [
+   "opaque334_114864",
+   "Ev"
+  ],
+  "opaque335": [
+   "opaque335_182436",
+   "Ev"
+  ],
+  "opaque336": [
+   "opaque336_119352",
+   "Ev"
+  ],
+  "opaque337": [
+   "opaque337_153074",
+   "Ev"
+  ],
+  "opaque338": [
+   "opaque338_135384",
+   "Ev"
+  ],
+  "opaque339": [
+   "opaque339_164055",
+   "Ev"
+  ],
+  "opaque340": [
+   "opaque340_132053",
+   "Ev"
+  ],
+  "opaque341": [
+   "opaque341_254365",
+   "Ev"
+  ],
+  "opaque342": [
+   "opaque342_104239",
+   "Ev"
+  ],
+  "opaque344": [
+   "opaque344_111630",
+   "Ev"
+  ],
+  "opaque345": [
+   "opaque345_140309",
+   "Ev"
+  ],
+  "opaque346": [
+   "opaque346_130737",
+   "Ev"
+  ],
+  "opaque347": [
+   "opaque347_241138",
+   "Ev"
+  ],
+  "opaque348": [
+   "opaque348_101441",
+   "Ev"
+  ],
+  "opaque349": [
+   "opaque349_472491",
+   "Ev"
+  ],
+  "opaque350": [
+   "opaque350_134280",
+   "Ev"
+  ],
+  "opaque351": [
+   "opaque351_199604",
+   "Ev"
+  ],
+  "opaque352": [
+   "opaque352_130861",
+   "Ev"
+  ],
+  "opaque353": [
+   "opaque353_180178",
+   "Ev"
+  ],
+  "opaque354": [
+   "opaque354_162787",
+   "Ev"
+  ],
+  "opaque355": [
+   "opaque355_122702",
+   "Ev"
+  ],
+  "opaque356": [
+   "opaque356_115291",
+   "Ev"
+  ],
+  "opaque357": [
+   "opaque357_114043",
+   "Ev"
+  ],
+  "opaque358": [
+   "opaque358_188722",
+   "Ev"
+  ],
+  "opaque359": [
+   "opaque359_114903",
+   "Ev"
+  ],
+  "opaque360": [
+   "opaque360_121545",
+   "Ev"
+  ],
+  "opaque363": [
+   "opaque363_133754",
+   "Ev"
+  ],
+  "opaque364": [
+   "opaque364_102779",
+   "Ev"
+  ],
+  "opaque366": [
+   "opaque366_170640",
+   "Ev"
+  ],
+  "opaque367": [
+   "opaque367_159458",
+   "Ev"
+  ],
+  "opaque368": [
+   "opaque368_243652",
+   "Ev"
+  ],
+  "opaque369": [
+   "opaque369_122432",
+   "Ev"
+  ],
+  "opaque370": [
+   "opaque370_228843",
+   "Ev"
+  ],
+  "opaque371": [
+   "opaque371_211193",
+   "Ev"
+  ],
+  "opaque372": [
+   "opaque372_127316",
+   "Ev"
+  ],
+  "opaque373": [
+   "opaque373_213408",
+   "Ev"
+  ],
+  "opaque374": [
+   "opaque374_100488",
+   "Ev"
+  ],
+  "opaque375": [
+   "opaque375_271436",
+   "Ev"
+  ],
+  "opaque376": [
+   "opaque376_161016",
+   "Ev"
+  ],
+  "opaque377": [
+   "opaque377_120106",
+   "Ev"
+  ],
+  "opaque378": [
+   "opaque378_139414",
+   "Ev"
+  ],
+  "opaque379": [
+   "opaque379_191243",
+   "Ev"
+  ],
+  "opaque380": [
+   "opaque380_308819",
+   "Ev"
+  ],
+  "opaque381": [
+   "opaque381_299023",
+   "Ev"
+  ],
+  "opaque382": [
+   "opaque382_183982",
+   "Ev"
+  ],
+  "opaque383": [
+   "opaque383_109864",
+   "Ev"
+  ],
+  "opaque384": [
+   "opaque384_145754",
+   "Ev"
+  ],
+  "opaque385": [
+   "opaque385_139290",
+   "Ev"
+  ],
+  "opaque386": [
+   "opaque386_133451",
+   "Ev"
+  ],
+  "opaque387": [
+   "opaque387_134560",
+   "Ev"
+  ],
+  "opaque388": [
+   "opaque388_205747",
+   "Ev"
+  ],
+  "opaque389": [
+   "opaque389_147047",
+   "Ev"
+  ],
+  "opaque390": [
+   "opaque390_165404",
+   "Ev"
+  ],
+  "opaque391": [
+   "opaque391_183055",
+   "Ev"
+  ],
+  "opaque392": [
+   "opaque392_157372",
+   "Ev"
+  ],
+  "opaque393": [
+   "opaque393_107381",
+   "Ev"
+  ],
+  "opaque394": [
+   "opaque394_153570",
+   "Ev"
+  ],
+  "opaque395": [
+   "opaque395_128056",
+   "Ev"
+  ],
+  "opaque396": [
+   "opaque396_106377",
+   "Ev"
+  ],
+  "opaque397": [
+   "opaque397_146095",
+   "Ev"
+  ],
+  "opaque398": [
+   "opaque398_113530",
+   "Ev"
+  ],
+  "opaque399": [
+   "opaque399_106809",
+   "Ev"
+  ],
+  "opaque400": [
+   "opaque400_145958",
+   "Ev"
+  ],
+  "opaque401": [
+   "opaque401_105343",
+   "Ev"
+  ],
+  "opaque402": [
+   "opaque402_201401",
+   "Ev"
+  ],
+  "opaque403": [
+   "opaque403_373050",
+   "Ev"
+  ],
+  "opaque404": [
+   "opaque404_118296",
+   "Ev"
+  ],
+  "opaque405": [
+   "opaque405_131245",
+   "Ev"
+  ],
+  "opaque406": [
+   "opaque406_129394",
+   "Ev"
+  ],
+  "opaque407": [
+   "opaque407_190106",
+   "Ev"
+  ],
+  "opaque408": [
+   "opaque408_140789",
+   "Ev"
+  ],
+  "opaque410": [
+   "opaque410_130714",
+   "Ev"
+  ],
+  "opaque412": [
+   "opaque412_107872",
+   "Ev"
+  ],
+  "opaque413": [
+   "opaque413_166049",
+   "Ev"
+  ],
+  "opaque414": [
+   "opaque414_197644",
+   "Ev"
+  ],
+  "opaque415": [
+   "opaque415_122804",
+   "Ev"
+  ],
+  "opaque418": [
+   "opaque418_133162",
+   "Ev"
+  ],
+  "opaque419": [
+   "opaque419_366143",
+   "Ev"
+  ],
+  "opaque421": [
+   "opaque421_370741",
+   "Ev"
+  ],
+  "opaque422": [
+   "opaque422_103550",
+   "Ev"
+  ],
+  "opaque424": [
+   "opaque424_110682",
+   "Ev"
+  ],
+  "opaque425": [
+   "opaque425_124790",
+   "Ev"
+  ],
+  "opaque426": [
+   "opaque426_149920",
+   "Ev"
+  ],
+  "opaque427": [
+   "opaque427_130151",
+   "Ev"
+  ],
+  "opaque430": [
+   "opaque430_251281",
+   "Ev"
+  ],
+  "opaque431": [
+   "opaque431_285227",
+   "Ev"
+  ],
+  "opaque432": [
+   "opaque432_298713",
+   "Ev"
+  ],
+  "opaque433": [
+   "opaque433_123317",
+   "Ev"
+  ],
+  "opaque434": [
+   "opaque434_114760",
+   "Ev"
+  ],
+  "opaque435": [
+   "opaque435_132913",
+   "Ev"
+  ],
+  "opaque436": [
+   "opaque436_165158",
+   "Ev"
+  ],
+  "opaque437": [
+   "opaque437_104515",
+   "Ev"
+  ],
+  "opaque438": [
+   "opaque438_144493",
+   "Ev"
+  ],
+  "opaque439": [
+   "opaque439_168739",
+   "Ev"
+  ],
+  "opaque440": [
+   "opaque440_147767",
+   "Ev"
+  ],
+  "opaque441": [
+   "opaque441_178698",
+   "Ev"
+  ],
+  "opaque442": [
+   "opaque442_444747",
+   "Ev"
+  ],
+  "opaque443": [
+   "opaque443_125979",
+   "Ev"
+  ],
+  "opaque444": [
+   "opaque444_371921",
+   "Ev"
+  ],
+  "opaque445": [
+   "opaque445_212476",
+   "Ev"
+  ],
+  "opaque446": [
+   "opaque446_251866",
+   "Ev"
+  ],
+  "opaque447": [
+   "opaque447_179389",
+   "Ev"
+  ],
+  "opaque448": [
+   "opaque448_129164",
+   "Ev"
+  ],
+  "opaque449": [
+   "opaque449_102028",
+   "Ev"
+  ],
+  "opaque450": [
+   "opaque450_214343",
+   "Ev"
+  ],
+  "opaque451": [
+   "opaque451_239304",
+   "Ev"
+  ],
+  "opaque452": [
+   "opaque452_107553",
+   "Ev"
+  ],
+  "opaque453": [
+   "opaque453_151994",
+   "Ev"
+  ],
+  "opaque454": [
+   "opaque454_147863",
+   "Ev"
+  ],
+  "opaque455": [
+   "opaque455_106858",
+   "Ev"
+  ],
+  "opaque456": [
+   "opaque456_139627",
+   "Ev"
+  ],
+  "opaque457": [
+   "opaque457_212201",
+   "Ev"
+  ],
+  "opaque458": [
+   "opaque458_107234",
+   "Ev"
+  ],
+  "opaque459": [
+   "opaque459_104700",
+   "Ev"
+  ],
+  "opaque460": [
+   "opaque460_137093",
+   "Ev"
+  ],
+  "opaque464": [
+   "opaque464_128470",
+   "Ev"
+  ],
+  "opaque465": [
+   "opaque465_136364",
+   "Ev"
+  ],
+  "opaque466": [
+   "opaque466_149046",
+   "Ev"
+  ],
+  "opaque467": [
+   "opaque467_106055",
+   "Ev"
+  ],
+  "opaque468": [
+   "opaque468_307181",
+   "Ev"
+  ],
+  "opaque469": [
+   "opaque469_114276",
+   "Ev"
+  ],
+  "opaque471": [
+   "opaque471_150913",
+   "Ev"
+  ],
+  "opaque472": [
+   "opaque472_150163",
+   "Ev"
+  ],
+  "opaque473": [
+   "opaque473_219291",
+   "Ev"
+  ],
+  "opaque474": [
+   "opaque474_114492",
+   "Ev"
+  ],
+  "opaque475": [
+   "opaque475_146747",
+   "Ev"
+  ],
+  "opaque476": [
+   "opaque476_169830",
+   "Ev"
+  ],
+  "opaque477": [
+   "opaque477_233785",
+   "Ev"
+  ],
+  "opaque478": [
+   "opaque478_226810",
+   "Ev"
+  ],
+  "opaque480": [
+   "opaque480_102403",
+   "Ev"
+  ],
+  "opaque481": [
+   "opaque481_122906",
+   "Ev"
+  ],
+  "opaque482": [
+   "opaque482_151514",
+   "Ev"
+  ],
+  "setColorRemapMode": [
+   "opaque312_238157",
+   "Ej"
+  ],
+  "setDigitalOutMode": [
+   "opaque291_220910",
+   "Ejj"
+  ],
+  "setDisplayDevice": [
+   "opaque289_156203",
+   "Ej"
+  ],
+  "setFrameInfoNotificationState": [
+   "opaque428_165445",
+   "EPvb"
+  ],
+  "setGammaTable": [
+   "opaque307_106766",
+   "EPv"
+  ],
+  "setNotifyTagMaskGated": [
+   "opaque318_139984",
+   "EjPvj"
+  ],
+  "startHardware": [
+   "opaque409_297354",
+   "Ev"
+  ],
+  "supportedFrameInfo": [
+   "opaque320_230907",
+   "EjPjPcS0_"
+  ],
+  "swapSetColorMatrix": [
+   "opaque343_100630",
+   "EPvjj"
+  ],
+  "validateSwap": [
+   "opaque417_260115",
+   "EPK25OriginalLegacySwapRequest"
+  ]
+ },
+ "notify": {
+  "async_reference": 24,
+  "last_time": 128,
+  "mask": 120
+ },
+ "prototypes": {
+  "applyStateRequest": "int applyStateRequest(OriginalLegacyStateRequest *,bool)",
+  "cancelSwapsAfterTimeout": "bool cancelSwapsAfterTimeout()",
+  "collectCompletionReports": "IOReturn collectCompletionReports(uint32_t,void *,uint32_t *,uint32_t)=0",
+  "completeCurrentSwap": "void completeCurrentSwap()",
+  "create_default_fb_surface": "void create_default_fb_surface()",
+  "doSwapInfoNotify": "IOReturn doSwapInfoNotify(void *,const void *)=0",
+  "executeFactoryConfigurations": "IOReturn executeFactoryConfigurations()=0",
+  "factoryPortal": "IOReturn factoryPortal(void *,task_t)=0",
+  "finfoSupportIOSharedQueue": "bool finfoSupportIOSharedQueue()",
+  "getColorRemapMode": "IOReturn getColorRemapMode(uint32_t *)",
+  "getDisplayDimensions": "void getDisplayDimensions(uint32_t *,uint32_t *)",
+  "getDotPitch": "IOReturn getDotPitch(uint32_t *)",
+  "getRefreshAttributes": "bool getRefreshAttributes(uint64_t *,bool)",
+  "isMainDisplay": "bool isMainDisplay()",
+  "kickSwapQueue": "void kickSwapQueue()",
+  "notifyCrcReady": "IOReturn notifyCrcReady(uint32_t)=0",
+  "setColorRemapMode": "IOReturn setColorRemapMode(uint32_t)",
+  "setDigitalOutMode": "IOReturn setDigitalOutMode(uint32_t,uint32_t)",
+  "setDisplayDevice": "IOReturn setDisplayDevice(uint32_t)",
+  "setFrameInfoNotificationState": "IOReturn setFrameInfoNotificationState(void *,bool)=0",
+  "setGammaTable": "IOReturn setGammaTable(void *)",
+  "setNotifyTagMaskGated": "IOReturn setNotifyTagMaskGated(uint32_t,void *,uint32_t)=0",
+  "startHardware": "bool startHardware()",
+  "supportedFrameInfo": "IOReturn supportedFrameInfo(uint32_t,uint32_t *,char *,uint32_t *)=0",
+  "swapSetColorMatrix": "IOReturn swapSetColorMatrix(void *,uint32_t,uint32_t)",
+  "validateSwap": "bool validateSwap(const OriginalLegacySwapRequest *)"
+ },
+ "pure_target": "0xfffffe000c494f84",
+ "request": {
+  "dims": 1168,
+  "drop_reasons": 1164,
+  "masks": 1144,
+  "next": 4040,
+  "options": 1156,
+  "prev": 4048,
+  "rect0": 17,
+  "rect1": 81,
+  "surfaces": 3336,
+  "swap_info_a": 1072,
+  "swap_info_b": 1136
+ },
  "slots": [
   [
    "0xfffffe000ac34ea0",
@@ -1937,993 +2926,5 @@
    "0xc09c"
   ]
  ],
- "base_slots": 272,
- "pure_target": "0xfffffe000c494f84",
- "family_text": [
-  "0xfffffe000ac11ee0",
-  "0xfffffe000ac35c58"
- ],
- "methods": {
-  "isMainDisplay": 290,
-  "getDotPitch": 294,
-  "supportedFrameInfo": 320,
-  "getDisplayDimensions": 365,
-  "startHardware": 409,
-  "kickSwapQueue": 411,
-  "completeCurrentSwap": 416,
-  "validateSwap": 417,
-  "getRefreshAttributes": 423,
-  "collectCompletionReports": 462,
-  "applyStateRequest": 479,
-  "create_default_fb_surface": 420,
-  "cancelSwapsAfterTimeout": 470,
-  "setNotifyTagMaskGated": 318,
-  "factoryPortal": 361,
-  "executeFactoryConfigurations": 362,
-  "setFrameInfoNotificationState": 428,
-  "doSwapInfoNotify": 429,
-  "notifyCrcReady": 463,
-  "setDisplayDevice": 289,
-  "setDigitalOutMode": 291,
-  "setGammaTable": 307,
-  "setColorRemapMode": 312,
-  "getColorRemapMode": 313,
-  "swapSetColorMatrix": 343,
-  "finfoSupportIOSharedQueue": 461
- },
- "leaves": [],
- "prototypes": {
-  "isMainDisplay": "bool isMainDisplay()",
-  "getDotPitch": "IOReturn getDotPitch(uint32_t *)",
-  "supportedFrameInfo": "IOReturn supportedFrameInfo(uint32_t,uint32_t *,char *,uint32_t *)=0",
-  "getDisplayDimensions": "void getDisplayDimensions(uint32_t *,uint32_t *)",
-  "startHardware": "bool startHardware()",
-  "kickSwapQueue": "void kickSwapQueue()",
-  "completeCurrentSwap": "void completeCurrentSwap()",
-  "validateSwap": "bool validateSwap(const OriginalLegacySwapRequest *)",
-  "getRefreshAttributes": "bool getRefreshAttributes(uint64_t *,bool)",
-  "collectCompletionReports": "IOReturn collectCompletionReports(uint32_t,void *,uint32_t *,uint32_t)=0",
-  "applyStateRequest": "int applyStateRequest(OriginalLegacyStateRequest *,bool)",
-  "cancelSwapsAfterTimeout": "bool cancelSwapsAfterTimeout()",
-  "create_default_fb_surface": "void create_default_fb_surface()",
-  "setNotifyTagMaskGated": "IOReturn setNotifyTagMaskGated(uint32_t,void *,uint32_t)=0",
-  "factoryPortal": "IOReturn factoryPortal(void *,task_t)=0",
-  "executeFactoryConfigurations": "IOReturn executeFactoryConfigurations()=0",
-  "setFrameInfoNotificationState": "IOReturn setFrameInfoNotificationState(void *,bool)=0",
-  "doSwapInfoNotify": "IOReturn doSwapInfoNotify(void *,const void *)=0",
-  "notifyCrcReady": "IOReturn notifyCrcReady(uint32_t)=0",
-  "setDisplayDevice": "IOReturn setDisplayDevice(uint32_t)",
-  "setDigitalOutMode": "IOReturn setDigitalOutMode(uint32_t,uint32_t)",
-  "setGammaTable": "IOReturn setGammaTable(void *)",
-  "setColorRemapMode": "IOReturn setColorRemapMode(uint32_t)",
-  "getColorRemapMode": "IOReturn getColorRemapMode(uint32_t *)",
-  "swapSetColorMatrix": "IOReturn swapSetColorMatrix(void *,uint32_t,uint32_t)",
-  "finfoSupportIOSharedQueue": "bool finfoSupportIOSharedQueue()"
- },
- "bindings": {
-  "__ZN25IOMobileFramebufferLegacyC2EPK11OSMetaClass": "0xfffffe000ac244b4",
-  "__ZN25IOMobileFramebufferLegacyD2Ev": "0xfffffe000ac244ec",
-  "__ZN25IOMobileFramebufferLegacy10gMetaClassE": "0xfffffe000cc2cdf0",
-  "__ZTV25IOMobileFramebufferLegacy": "0xfffffe00086232b8",
-  "_native_legacy_surface_descriptor": "0xfffffe000aee2648",
-  "_native_legacy_surface_width": "0xfffffe000aee275c",
-  "_native_legacy_surface_height": "0xfffffe000aee2768",
-  "_native_legacy_surface_stride": "0xfffffe000aee2780",
-  "_native_legacy_surface_format": "0xfffffe000aee2744",
-  "_native_legacy_surface_planes": "0xfffffe000aee27b0",
-  "_native_legacy_surface_create": "0xfffffe000aef4218",
-  "_native_legacy_surface_allocate": "0xfffffe000aede790",
-  "_native_legacy_vsync_notify": "0xfffffe000ac2e678",
-  "_native_legacy_set_refresh_properties": "0xfffffe000ac329d0",
-  "_native_legacy_swap_info_dispatch": "0xfffffe000ac2e8a0",
-  "_native_legacy_ioav_timing": "0xfffffe000a7e8d68",
-  "_native_legacy_ioav_timing_colors": "0xfffffe000a7ea2ac",
-  "_native_legacy_ioav_color": "0xfffffe000a7e80c0",
-  "_native_legacy_hotplug_notify": "0xfffffe000ac2e954"
- },
- "checks": [
-  [
-   "0xfffffe000aee2648",
-   "5f2403d5001840f9c0035fd6"
-  ],
-  [
-   "0xfffffe000aee275c",
-   "5f2403d5002c40f9c0035fd6"
-  ],
-  [
-   "0xfffffe000aee2768",
-   "5f2403d5003040f9c0035fd6"
-  ],
-  [
-   "0xfffffe000aee2780",
-   "5f2403d5003440f9c0035fd6"
-  ],
-  [
-   "0xfffffe000aee2744",
-   "5f2403d5008040b9c0035fd6"
-  ],
-  [
-   "0xfffffe000aee27b0",
-   "5f2403d5009840b9c0035fd6"
-  ]
- ],
- "display": {
-  "current": 8192,
-  "head": 8200,
-  "tail": 8208,
-  "vsync_clients": 8312,
-  "width": 8624,
-  "height": 8628,
-  "default_surface": 8472,
-  "surface_root": 8448,
-  "swap_info_time": 264,
-  "swap_info_held": 9114
- },
- "request": {
-  "rect0": 17,
-  "rect1": 81,
-  "masks": 1144,
-  "options": 1156,
-  "dims": 1168,
-  "surfaces": 3336,
-  "next": 4040,
-  "prev": 4048,
-  "drop_reasons": 1164,
-  "swap_info_a": 1072,
-  "swap_info_b": 1136
- },
- "notify": {
-  "async_reference": 24,
-  "mask": 120,
-  "last_time": 128
- },
- "names": {
-  "opaque272": [
-   "opaque272_308552",
-   "Ev"
-  ],
-  "opaque273": [
-   "opaque273_118723",
-   "Ev"
-  ],
-  "opaque274": [
-   "opaque274_229744",
-   "Ev"
-  ],
-  "opaque275": [
-   "opaque275_138256",
-   "Ev"
-  ],
-  "opaque276": [
-   "opaque276_117298",
-   "Ev"
-  ],
-  "opaque277": [
-   "opaque277_105425",
-   "Ev"
-  ],
-  "opaque278": [
-   "opaque278_169329",
-   "Ev"
-  ],
-  "opaque279": [
-   "opaque279_370757",
-   "Ev"
-  ],
-  "opaque280": [
-   "opaque280_160526",
-   "Ev"
-  ],
-  "opaque281": [
-   "opaque281_189376",
-   "Ev"
-  ],
-  "opaque282": [
-   "opaque282_101494",
-   "Ev"
-  ],
-  "opaque283": [
-   "opaque283_113506",
-   "Ev"
-  ],
-  "opaque284": [
-   "opaque284_200011",
-   "Ev"
-  ],
-  "opaque285": [
-   "opaque285_116826",
-   "Ev"
-  ],
-  "opaque286": [
-   "opaque286_106263",
-   "Ev"
-  ],
-  "opaque287": [
-   "opaque287_206276",
-   "Ev"
-  ],
-  "opaque288": [
-   "opaque288_111179",
-   "Ev"
-  ],
-  "isMainDisplay": [
-   "opaque290_131932",
-   "Ev"
-  ],
-  "opaque292": [
-   "opaque292_137237",
-   "Ev"
-  ],
-  "opaque293": [
-   "opaque293_150448",
-   "Ev"
-  ],
-  "getDotPitch": [
-   "opaque294_151060",
-   "EPj"
-  ],
-  "opaque295": [
-   "opaque295_106968",
-   "Ev"
-  ],
-  "opaque296": [
-   "opaque296_166493",
-   "Ev"
-  ],
-  "opaque297": [
-   "opaque297_155788",
-   "Ev"
-  ],
-  "opaque298": [
-   "opaque298_115227",
-   "Ev"
-  ],
-  "opaque299": [
-   "opaque299_154195",
-   "Ev"
-  ],
-  "opaque300": [
-   "opaque300_168695",
-   "Ev"
-  ],
-  "opaque301": [
-   "opaque301_140141",
-   "Ev"
-  ],
-  "opaque302": [
-   "opaque302_209388",
-   "Ev"
-  ],
-  "opaque303": [
-   "opaque303_105949",
-   "Ev"
-  ],
-  "opaque304": [
-   "opaque304_232483",
-   "Ev"
-  ],
-  "opaque305": [
-   "opaque305_100043",
-   "Ev"
-  ],
-  "opaque306": [
-   "opaque306_116180",
-   "Ev"
-  ],
-  "opaque308": [
-   "opaque308_170013",
-   "Ev"
-  ],
-  "opaque309": [
-   "opaque309_261311",
-   "Ev"
-  ],
-  "opaque310": [
-   "opaque310_109357",
-   "Ev"
-  ],
-  "opaque311": [
-   "opaque311_148438",
-   "Ev"
-  ],
-  "opaque314": [
-   "opaque314_140952",
-   "Ev"
-  ],
-  "opaque315": [
-   "opaque315_238463",
-   "Ev"
-  ],
-  "opaque316": [
-   "opaque316_143060",
-   "Ev"
-  ],
-  "opaque317": [
-   "opaque317_229446",
-   "Ev"
-  ],
-  "setNotifyTagMaskGated": [
-   "opaque318_139984",
-   "EjPvj"
-  ],
-  "opaque319": [
-   "opaque319_193675",
-   "Ev"
-  ],
-  "supportedFrameInfo": [
-   "opaque320_230907",
-   "EjPjPcS0_"
-  ],
-  "opaque321": [
-   "opaque321_143981",
-   "Ev"
-  ],
-  "opaque322": [
-   "opaque322_108068",
-   "Ev"
-  ],
-  "opaque323": [
-   "opaque323_107839",
-   "Ev"
-  ],
-  "opaque324": [
-   "opaque324_106527",
-   "Ev"
-  ],
-  "opaque325": [
-   "opaque325_155223",
-   "Ev"
-  ],
-  "opaque326": [
-   "opaque326_154425",
-   "Ev"
-  ],
-  "opaque327": [
-   "opaque327_109755",
-   "Ev"
-  ],
-  "opaque328": [
-   "opaque328_186193",
-   "Ev"
-  ],
-  "opaque329": [
-   "opaque329_114307",
-   "Ev"
-  ],
-  "opaque330": [
-   "opaque330_111598",
-   "Ev"
-  ],
-  "opaque331": [
-   "opaque331_180162",
-   "Ev"
-  ],
-  "opaque332": [
-   "opaque332_156573",
-   "Ev"
-  ],
-  "opaque333": [
-   "opaque333_112619",
-   "Ev"
-  ],
-  "opaque334": [
-   "opaque334_114864",
-   "Ev"
-  ],
-  "opaque335": [
-   "opaque335_182436",
-   "Ev"
-  ],
-  "opaque336": [
-   "opaque336_119352",
-   "Ev"
-  ],
-  "opaque337": [
-   "opaque337_153074",
-   "Ev"
-  ],
-  "opaque338": [
-   "opaque338_135384",
-   "Ev"
-  ],
-  "opaque339": [
-   "opaque339_164055",
-   "Ev"
-  ],
-  "opaque340": [
-   "opaque340_132053",
-   "Ev"
-  ],
-  "opaque341": [
-   "opaque341_254365",
-   "Ev"
-  ],
-  "opaque342": [
-   "opaque342_104239",
-   "Ev"
-  ],
-  "opaque344": [
-   "opaque344_111630",
-   "Ev"
-  ],
-  "opaque345": [
-   "opaque345_140309",
-   "Ev"
-  ],
-  "opaque346": [
-   "opaque346_130737",
-   "Ev"
-  ],
-  "opaque347": [
-   "opaque347_241138",
-   "Ev"
-  ],
-  "opaque348": [
-   "opaque348_101441",
-   "Ev"
-  ],
-  "opaque349": [
-   "opaque349_472491",
-   "Ev"
-  ],
-  "opaque350": [
-   "opaque350_134280",
-   "Ev"
-  ],
-  "opaque351": [
-   "opaque351_199604",
-   "Ev"
-  ],
-  "opaque352": [
-   "opaque352_130861",
-   "Ev"
-  ],
-  "opaque353": [
-   "opaque353_180178",
-   "Ev"
-  ],
-  "opaque354": [
-   "opaque354_162787",
-   "Ev"
-  ],
-  "opaque355": [
-   "opaque355_122702",
-   "Ev"
-  ],
-  "opaque356": [
-   "opaque356_115291",
-   "Ev"
-  ],
-  "opaque357": [
-   "opaque357_114043",
-   "Ev"
-  ],
-  "opaque358": [
-   "opaque358_188722",
-   "Ev"
-  ],
-  "opaque359": [
-   "opaque359_114903",
-   "Ev"
-  ],
-  "opaque360": [
-   "opaque360_121545",
-   "Ev"
-  ],
-  "factoryPortal": [
-   "opaque361_258599",
-   "EPvP4task"
-  ],
-  "executeFactoryConfigurations": [
-   "opaque362_130340",
-   "Ev"
-  ],
-  "opaque363": [
-   "opaque363_133754",
-   "Ev"
-  ],
-  "opaque364": [
-   "opaque364_102779",
-   "Ev"
-  ],
-  "getDisplayDimensions": [
-   "opaque365_154801",
-   "EPjS0_"
-  ],
-  "opaque366": [
-   "opaque366_170640",
-   "Ev"
-  ],
-  "opaque367": [
-   "opaque367_159458",
-   "Ev"
-  ],
-  "opaque368": [
-   "opaque368_243652",
-   "Ev"
-  ],
-  "opaque369": [
-   "opaque369_122432",
-   "Ev"
-  ],
-  "opaque370": [
-   "opaque370_228843",
-   "Ev"
-  ],
-  "opaque371": [
-   "opaque371_211193",
-   "Ev"
-  ],
-  "opaque372": [
-   "opaque372_127316",
-   "Ev"
-  ],
-  "opaque373": [
-   "opaque373_213408",
-   "Ev"
-  ],
-  "opaque374": [
-   "opaque374_100488",
-   "Ev"
-  ],
-  "opaque375": [
-   "opaque375_271436",
-   "Ev"
-  ],
-  "opaque376": [
-   "opaque376_161016",
-   "Ev"
-  ],
-  "opaque377": [
-   "opaque377_120106",
-   "Ev"
-  ],
-  "opaque378": [
-   "opaque378_139414",
-   "Ev"
-  ],
-  "opaque379": [
-   "opaque379_191243",
-   "Ev"
-  ],
-  "opaque380": [
-   "opaque380_308819",
-   "Ev"
-  ],
-  "opaque381": [
-   "opaque381_299023",
-   "Ev"
-  ],
-  "opaque382": [
-   "opaque382_183982",
-   "Ev"
-  ],
-  "opaque383": [
-   "opaque383_109864",
-   "Ev"
-  ],
-  "opaque384": [
-   "opaque384_145754",
-   "Ev"
-  ],
-  "opaque385": [
-   "opaque385_139290",
-   "Ev"
-  ],
-  "opaque386": [
-   "opaque386_133451",
-   "Ev"
-  ],
-  "opaque387": [
-   "opaque387_134560",
-   "Ev"
-  ],
-  "opaque388": [
-   "opaque388_205747",
-   "Ev"
-  ],
-  "opaque389": [
-   "opaque389_147047",
-   "Ev"
-  ],
-  "opaque390": [
-   "opaque390_165404",
-   "Ev"
-  ],
-  "opaque391": [
-   "opaque391_183055",
-   "Ev"
-  ],
-  "opaque392": [
-   "opaque392_157372",
-   "Ev"
-  ],
-  "opaque393": [
-   "opaque393_107381",
-   "Ev"
-  ],
-  "opaque394": [
-   "opaque394_153570",
-   "Ev"
-  ],
-  "opaque395": [
-   "opaque395_128056",
-   "Ev"
-  ],
-  "opaque396": [
-   "opaque396_106377",
-   "Ev"
-  ],
-  "opaque397": [
-   "opaque397_146095",
-   "Ev"
-  ],
-  "opaque398": [
-   "opaque398_113530",
-   "Ev"
-  ],
-  "opaque399": [
-   "opaque399_106809",
-   "Ev"
-  ],
-  "opaque400": [
-   "opaque400_145958",
-   "Ev"
-  ],
-  "opaque401": [
-   "opaque401_105343",
-   "Ev"
-  ],
-  "opaque402": [
-   "opaque402_201401",
-   "Ev"
-  ],
-  "opaque403": [
-   "opaque403_373050",
-   "Ev"
-  ],
-  "opaque404": [
-   "opaque404_118296",
-   "Ev"
-  ],
-  "opaque405": [
-   "opaque405_131245",
-   "Ev"
-  ],
-  "opaque406": [
-   "opaque406_129394",
-   "Ev"
-  ],
-  "opaque407": [
-   "opaque407_190106",
-   "Ev"
-  ],
-  "opaque408": [
-   "opaque408_140789",
-   "Ev"
-  ],
-  "startHardware": [
-   "opaque409_297354",
-   "Ev"
-  ],
-  "opaque410": [
-   "opaque410_130714",
-   "Ev"
-  ],
-  "kickSwapQueue": [
-   "opaque411_228909",
-   "Ev"
-  ],
-  "opaque412": [
-   "opaque412_107872",
-   "Ev"
-  ],
-  "opaque413": [
-   "opaque413_166049",
-   "Ev"
-  ],
-  "opaque414": [
-   "opaque414_197644",
-   "Ev"
-  ],
-  "opaque415": [
-   "opaque415_122804",
-   "Ev"
-  ],
-  "completeCurrentSwap": [
-   "opaque416_140922",
-   "Ev"
-  ],
-  "validateSwap": [
-   "opaque417_260115",
-   "EPK25OriginalLegacySwapRequest"
-  ],
-  "opaque418": [
-   "opaque418_133162",
-   "Ev"
-  ],
-  "opaque419": [
-   "opaque419_366143",
-   "Ev"
-  ],
-  "create_default_fb_surface": [
-   "opaque420_117901",
-   "Ev"
-  ],
-  "opaque421": [
-   "opaque421_370741",
-   "Ev"
-  ],
-  "opaque422": [
-   "opaque422_103550",
-   "Ev"
-  ],
-  "getRefreshAttributes": [
-   "opaque423_109663",
-   "EPyb"
-  ],
-  "opaque424": [
-   "opaque424_110682",
-   "Ev"
-  ],
-  "opaque425": [
-   "opaque425_124790",
-   "Ev"
-  ],
-  "opaque426": [
-   "opaque426_149920",
-   "Ev"
-  ],
-  "opaque427": [
-   "opaque427_130151",
-   "Ev"
-  ],
-  "setFrameInfoNotificationState": [
-   "opaque428_165445",
-   "EPvb"
-  ],
-  "doSwapInfoNotify": [
-   "opaque429_163307",
-   "EPvPKv"
-  ],
-  "opaque430": [
-   "opaque430_251281",
-   "Ev"
-  ],
-  "opaque431": [
-   "opaque431_285227",
-   "Ev"
-  ],
-  "opaque432": [
-   "opaque432_298713",
-   "Ev"
-  ],
-  "opaque433": [
-   "opaque433_123317",
-   "Ev"
-  ],
-  "opaque434": [
-   "opaque434_114760",
-   "Ev"
-  ],
-  "opaque435": [
-   "opaque435_132913",
-   "Ev"
-  ],
-  "opaque436": [
-   "opaque436_165158",
-   "Ev"
-  ],
-  "opaque437": [
-   "opaque437_104515",
-   "Ev"
-  ],
-  "opaque438": [
-   "opaque438_144493",
-   "Ev"
-  ],
-  "opaque439": [
-   "opaque439_168739",
-   "Ev"
-  ],
-  "opaque440": [
-   "opaque440_147767",
-   "Ev"
-  ],
-  "opaque441": [
-   "opaque441_178698",
-   "Ev"
-  ],
-  "opaque442": [
-   "opaque442_444747",
-   "Ev"
-  ],
-  "opaque443": [
-   "opaque443_125979",
-   "Ev"
-  ],
-  "opaque444": [
-   "opaque444_371921",
-   "Ev"
-  ],
-  "opaque445": [
-   "opaque445_212476",
-   "Ev"
-  ],
-  "opaque446": [
-   "opaque446_251866",
-   "Ev"
-  ],
-  "opaque447": [
-   "opaque447_179389",
-   "Ev"
-  ],
-  "opaque448": [
-   "opaque448_129164",
-   "Ev"
-  ],
-  "opaque449": [
-   "opaque449_102028",
-   "Ev"
-  ],
-  "opaque450": [
-   "opaque450_214343",
-   "Ev"
-  ],
-  "opaque451": [
-   "opaque451_239304",
-   "Ev"
-  ],
-  "opaque452": [
-   "opaque452_107553",
-   "Ev"
-  ],
-  "opaque453": [
-   "opaque453_151994",
-   "Ev"
-  ],
-  "opaque454": [
-   "opaque454_147863",
-   "Ev"
-  ],
-  "opaque455": [
-   "opaque455_106858",
-   "Ev"
-  ],
-  "opaque456": [
-   "opaque456_139627",
-   "Ev"
-  ],
-  "opaque457": [
-   "opaque457_212201",
-   "Ev"
-  ],
-  "opaque458": [
-   "opaque458_107234",
-   "Ev"
-  ],
-  "opaque459": [
-   "opaque459_104700",
-   "Ev"
-  ],
-  "opaque460": [
-   "opaque460_137093",
-   "Ev"
-  ],
-  "finfoSupportIOSharedQueue": [
-   "opaque461_202156",
-   "Ev"
-  ],
-  "collectCompletionReports": [
-   "opaque462_147564",
-   "EjPvPjj"
-  ],
-  "notifyCrcReady": [
-   "opaque463_146130",
-   "Ej"
-  ],
-  "opaque464": [
-   "opaque464_128470",
-   "Ev"
-  ],
-  "opaque465": [
-   "opaque465_136364",
-   "Ev"
-  ],
-  "opaque466": [
-   "opaque466_149046",
-   "Ev"
-  ],
-  "opaque467": [
-   "opaque467_106055",
-   "Ev"
-  ],
-  "opaque468": [
-   "opaque468_307181",
-   "Ev"
-  ],
-  "opaque469": [
-   "opaque469_114276",
-   "Ev"
-  ],
-  "cancelSwapsAfterTimeout": [
-   "opaque470_169538",
-   "Ev"
-  ],
-  "opaque471": [
-   "opaque471_150913",
-   "Ev"
-  ],
-  "opaque472": [
-   "opaque472_150163",
-   "Ev"
-  ],
-  "opaque473": [
-   "opaque473_219291",
-   "Ev"
-  ],
-  "opaque474": [
-   "opaque474_114492",
-   "Ev"
-  ],
-  "opaque475": [
-   "opaque475_146747",
-   "Ev"
-  ],
-  "opaque476": [
-   "opaque476_169830",
-   "Ev"
-  ],
-  "opaque477": [
-   "opaque477_233785",
-   "Ev"
-  ],
-  "opaque478": [
-   "opaque478_226810",
-   "Ev"
-  ],
-  "applyStateRequest": [
-   "opaque479_100604",
-   "EP26OriginalLegacyStateRequestb"
-  ],
-  "opaque480": [
-   "opaque480_102403",
-   "Ev"
-  ],
-  "opaque481": [
-   "opaque481_122906",
-   "Ev"
-  ],
-  "opaque482": [
-   "opaque482_151514",
-   "Ev"
-  ],
-  "setDisplayDevice": [
-   "opaque289_156203",
-   "Ej"
-  ],
-  "setDigitalOutMode": [
-   "opaque291_220910",
-   "Ejj"
-  ],
-  "setGammaTable": [
-   "opaque307_106766",
-   "EPv"
-  ],
-  "setColorRemapMode": [
-   "opaque312_238157",
-   "Ej"
-  ],
-  "getColorRemapMode": [
-   "opaque313_224351",
-   "EPj"
-  ],
-  "swapSetColorMatrix": [
-   "opaque343_100630",
-   "EPvjj"
-  ]
- },
- "caller_diversity": {},
- "abi": "macos",
- "build": "26C5035r"
+ "vtable": "0xfffffe00086232c8"
 }
