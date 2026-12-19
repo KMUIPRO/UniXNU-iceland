@@ -117,7 +117,10 @@ dram_size = "0x240000000"
 loader = "firmware"
 title = "UniXNU macOS (OPD2513)"
 tools = true
-panic_screen = true
+# First-boot milestone: the panic screen code (0xa4f B, built from the SDK Font.h) does not fit
+# the iceland kernel's padding cave (0xa30 B before PANIC_CAVE_END; CI round 19); the entry
+# probe bars stay. Re-enable once the cave/panic-screen sizing is reconciled with the author's core.
+panic_screen = false
 text_fixups = [
   "dyld_shared_cache_arm64e.03,5de1134,08060037,1f2003d5",
   "dyld_shared_cache_arm64e.03,5b6ce84,8a782036,2a062036",
