@@ -65,12 +65,10 @@ include_dirs = ["soc:dts"]
 config = "iceland"
 dsc = "Platforms/OnePlus/icelandPkg/iceland.dsc"
 fd = "Build/icelandPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
-submodules = [
-  "Common/Mu",
-  "Common/Mu_OEM_Sample",
-  "Silicium-ACPI",
-  "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl",
-]
+# The Mu-Silicium dependencies come from the UniXNU checkout's out/feeds (mu_basecore, edk2,
+# openssl, ...); the uefi-iceland repository carries no submodule gitlinks (it is the upstream
+# pma120 tree, repackaged), so the firmware step must not try to init submodules in it.
+submodules = []
 packages = [
   "{uefi}",
   "{uefi}/Platforms/OnePlus",
