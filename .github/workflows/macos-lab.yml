@@ -159,7 +159,8 @@ jobs:
       - name: Build Ath12kWifi kernel objects
         run: |
           mkdir -p "$HOME/unixnu-out/iceland"
-          python3 UniXNU-sheng/scripts/build-ath12k-wifi.py UniXNU-sheng/drivers/Ath12kWifi \
+          PYTHONPATH="$PWD/UniXNU/scripts" UNIXNU_XNU_ARCH=arm64e UNIXNU_IOS_VERSION=27.0 \
+            python3 UniXNU-sheng/scripts/build-ath12k-wifi.py UniXNU-sheng/drivers/Ath12kWifi \
             "$HOME/unixnu-out/iceland/ath12k-wifi-macos27"
           ls "$HOME/unixnu-out/iceland/ath12k-wifi-macos27"/*.o | wc -l
           echo "ICELAND_ATH12K_OBJS_DIR=$HOME/unixnu-out/iceland/ath12k-wifi-macos27" >> "$GITHUB_ENV"
